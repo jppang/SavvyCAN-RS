@@ -1,0 +1,7 @@
+[package]
+name = "can-core"
+version.workspace = true
+edition.workspace = true
+description = "CAN frame type, GVRET protocol codec and log file formats (CRTD / SavvyCAN CSV / candump)"
+
+[dependencies]

@@ -1,0 +1,6 @@
+/target
+*.crtd
+*.csv
+*.log
+!samples/demo.crtd
+.DS_Store

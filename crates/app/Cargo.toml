@@ -1,0 +1,17 @@
+[package]
+name = "savvy-rs"
+version.workspace = true
+edition.workspace = true
+description = "Rust/egui CAN bus analysis tool speaking the GVRET protocol (SavvyCAN work-alike)"
+
+[[bin]]
+name = "savvy-rs"
+path = "src/main.rs"
+
+[dependencies]
+can-core = { path = "../can-core" }
+eframe = { version = "0.38", features = ["persistence"] }
+egui = "0.38"
+egui_extras = "0.38"
+serialport = "4.10"
+rfd = "0.18"
