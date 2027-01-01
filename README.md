@@ -1,5 +1,7 @@
 # SavvyCAN-RS
 
+**繁體中文** | [English](README.en.md)
+
 以 Rust + egui 重寫的 SavvyCAN 替代品：透過 **GVRET** 協定（序列埠 / TCP）連接既有的 ESP32 系列 CAN 介面，即時顯示 CAN 訊框、錄製與重播記錄檔、並可手動送出訊框。
 
 設計目標是能直接連上已經能與 SavvyCAN 溝通的 ESP32 / ESP32-C5 / ESP32-C6 / ESP32-S3 板子（執行 ESP32RET 或相容 GVRET 韌體），不需要重新燒錄。
