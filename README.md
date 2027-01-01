@@ -34,6 +34,9 @@
   - 右上角 `Theme:` 可選 **System**（跟隨系統）、**Light**（淺色）、**Dark**（深色），即時切換
   - 最後選擇會記住，下次啟動自動套用
   - 整個介面一起連動：工具列、側欄、**資料表格區背景／條紋列／文字**、對話框、狀態列；狀態文字（連線中／已連線／錯誤／REC／REPLAY）的顏色會依明暗主題自動調整對比
+- **App 圖示**
+  - 透明背景的向量圖示：生鏽的罐頭 + 前方一支放大鏡
+  - 提供 16–1024 px PNG、macOS `icon.icns`、Windows `icon.ico`，並在 macOS / Linux / Windows 上顯示（詳見「App 圖示與各平台顯示」）
 
 ---
 
@@ -60,7 +63,7 @@ cargo run -p savvy-rs --release
 cargo test --workspace
 ```
 
-目前 23 個測試全數通過（`can-core` 14 個、`savvy-rs` 9 個），包含主題切換偏好與實際套用 egui 視覺樣式的測試。
+目前 24 個測試全數通過（`can-core` 14 個、`savvy-rs` 10 個），包含主題切換偏好、實際套用 egui 視覺樣式，以及內嵌 App 圖示 PNG 的驗證。
 
 ---
 
@@ -100,12 +103,59 @@ cargo test --workspace
 
 ---
 
+## App 圖示與各平台顯示
+
+圖示設計：一顆生鏽的鐵罐（灰色金屬罐身、橘褐色鏽斑、鏽水流痕、頂部拉環），前方有一支藍色鏡框、金色頸環、藍色握柄的放大鏡；背景完全透明，只留下罐頭與放大鏡。
+
+### 圖示檔案
+
+| 路徑 | 用途 |
+| --- | --- |
+| `assets/icons/icon.svg` | 向量原始檔（1024×1024 viewBox，透明背景），所有圖示的來源 |
+| `assets/icons/png/icon_{16,24,32,48,64,128,256,512,1024}x….png` | 各解析度透明 PNG；Linux hicolor、內嵌視窗圖示、文件用 |
+| `assets/icons/icon.icns` | macOS 應用程式圖示（16–1024，含 @2x） |
+| `assets/icons/icon.ico` | Windows 多解析度圖示（16、24、32、48、64、128、256） |
+
+### 各平台如何顯示
+
+- **所有平台（視窗／工作列圖示）**：`crates/app/src/main.rs` 以 `include_bytes!` 內嵌 `icon_256x256.png`，透過 `eframe::icon_data::from_png_bytes` 解碼後傳給 `ViewportBuilder::with_icon`。Linux（X11/Wayland）與 Windows 的視窗、工作列、Alt-Tab 會顯示這個圖示。
+- **macOS（Finder／Dock）**：winit 在 macOS 不支援視窗圖示，Dock 圖示來自 `.app` 包的 `Contents/Resources/icon.icns`。執行：
+  ```sh
+  ./scripts/package-macos.sh          # 預設 release build；PROFILE=debug 可用除錯版
+  open dist/SavvyCAN-RS.app
+  ```
+  會產生 `dist/SavvyCAN-RS.app`（`Contents/Info.plist` 來自 `packaging/macos/Info.plist`，含 `CFBundleIconFile = icon.icns`，並做 ad-hoc 簽章）。放進 `/Applications` 後 Finder 與 Dock 都會顯示圖示。`dist/` 已列入 `.gitignore`。
+- **Linux（桌面選單／Dock）**：
+  ```sh
+  ./scripts/install-linux.sh          # 需在 Linux 上執行（使用 GNU install -D）
+  ```
+  會把執行檔裝到 `~/.local/bin/savvy-rs`、把 16–512 PNG 裝到 `~/.local/share/icons/hicolor/<N>x<N>/apps/savvy-rs.png`，並安裝 `packaging/linux/savvy-rs.desktop`（`Icon=savvy-rs`）。也可用 `PREFIX=/usr/local` 指定前綴。
+- **Windows（檔案總管中的 .exe 圖示，選用）**：執行時的工作列圖示已由 `with_icon` 提供；若想連 `.exe` 在檔案總管也顯示圖示，可用 [rcedit](https://github.com/electron/rcedit) 或把 `icon.ico` 編成資源嵌入：
+  ```bat
+  rcedit target\release\savvy-rs.exe --set-icon assets\icons\icon.ico
+  ```
+
+### 重新產生圖示
+
+修改 `assets/icons/icon.svg` 後執行：
+
+```sh
+./scripts/make-icons.sh
+```
+
+需求：`rsvg-convert`（librsvg）、ImageMagick 7（`magick`，產生 `.ico`）、macOS 的 `iconutil`（產生 `.icns`，非 macOS 會略過並提示）。腳本會重新輸出所有 PNG、`icon.ico`、`icon.icns`。
+
+---
+
 ## 專案結構
 
 ```
 .
 ├── Cargo.toml                  # workspace 設定與 profile
 ├── samples/demo.crtd           # 範例記錄檔（478 筆，約 6 秒）
+├── assets/icons/               # App 圖示：icon.svg、png/、icon.icns、icon.ico
+├── packaging/                  # 各平台打包素材（macOS Info.plist、Linux .desktop）
+├── scripts/                    # make-icons.sh、package-macos.sh、install-linux.sh
 └── crates/
     ├── can-core/               # 不依賴 GUI 的核心函式庫
     │   └── src/
@@ -115,7 +165,7 @@ cargo test --workspace
     │       └── log.rs          # CRTD / SavvyCAN CSV / candump 讀寫與格式偵測
     └── app/                    # 桌面應用（執行檔 savvy-rs）
         └── src/
-            ├── main.rs         # eframe 啟動設定
+            ├── main.rs         # eframe 啟動設定、內嵌視窗圖示
             ├── transport.rs    # TCP / Serial 背景執行緒、handshake、keepalive、ConnEvent
             └── app.rs          # egui UI、FrameStore、Recorder、Replay
 ```

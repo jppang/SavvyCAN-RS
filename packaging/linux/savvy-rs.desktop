@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=SavvyCAN-RS
+GenericName=CAN Bus Analyzer
+Comment=GVRET CAN bus analyzer with frame table, recording and replay
+Exec=savvy-rs
+Icon=savvy-rs
+Terminal=false
+Categories=Development;Electronics;Utility;
+Keywords=CAN;GVRET;SavvyCAN;ESP32;analyzer;

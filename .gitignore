@@ -4,3 +4,6 @@
 *.log
 !samples/demo.crtd
 .DS_Store
+
+# Local packaging output
+/dist/

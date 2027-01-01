@@ -1,0 +1,405 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- SavvyCAN-RS app icon: a rusty tin can inspected through a magnifying glass.
+       Transparent background; source of truth for all PNG / ICNS / ICO exports. -->
+  <defs>
+    <!-- == Can metal ===== -->
+    <linearGradient id="canMetal" x1="250" y1="0" x2="630" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#58636b"/>
+      <stop offset="0.10" stop-color="#96a1a9"/>
+      <stop offset="0.29" stop-color="#eef2f5"/>
+      <stop offset="0.45" stop-color="#c2cbd2"/>
+      <stop offset="0.68" stop-color="#8a969f"/>
+      <stop offset="0.87" stop-color="#5d6972"/>
+      <stop offset="1" stop-color="#414c54"/>
+    </linearGradient>
+    <linearGradient id="canShade" x1="0" y1="240" x2="0" y2="860" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#172128" stop-opacity="0.38"/>
+      <stop offset="0.14" stop-color="#172128" stop-opacity="0.04"/>
+      <stop offset="0.80" stop-color="#172128" stop-opacity="0"/>
+      <stop offset="1" stop-color="#172128" stop-opacity="0.42"/>
+    </linearGradient>
+    <linearGradient id="lidGrad" x1="280" y1="205" x2="600" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e3e8ec"/>
+      <stop offset="0.32" stop-color="#f8fafb"/>
+      <stop offset="0.62" stop-color="#b4bfc6"/>
+      <stop offset="1" stop-color="#6f7b84"/>
+    </linearGradient>
+    <radialGradient id="lidInner" cx="0.38" cy="0.32" r="0.85">
+      <stop offset="0" stop-color="#ccd4d9"/>
+      <stop offset="0.55" stop-color="#98a4ac"/>
+      <stop offset="1" stop-color="#727e86"/>
+    </radialGradient>
+    <linearGradient id="bottomLip" x1="270" y1="760" x2="620" y2="850" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6a757d"/>
+      <stop offset="0.3" stop-color="#aab4bb"/>
+      <stop offset="0.55" stop-color="#7e8a92"/>
+      <stop offset="0.8" stop-color="#4e5961"/>
+      <stop offset="1" stop-color="#39434a"/>
+    </linearGradient>
+
+    <!-- == Rust palette ===== -->
+    <linearGradient id="rustDeep" x1="250" y1="250" x2="420" y2="860" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6b2a0e"/>
+      <stop offset="0.5" stop-color="#7c3411"/>
+      <stop offset="1" stop-color="#5c230b"/>
+    </linearGradient>
+    <linearGradient id="rustBase" x1="250" y1="240" x2="520" y2="850" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b9541b"/>
+      <stop offset="0.45" stop-color="#c8671f"/>
+      <stop offset="1" stop-color="#9a3f14"/>
+    </linearGradient>
+    <radialGradient id="rustBright" cx="0.4" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#f3a04b"/>
+      <stop offset="0.5" stop-color="#dd7c2b"/>
+      <stop offset="1" stop-color="#bd5a1c"/>
+    </radialGradient>
+    <radialGradient id="rustHot" cx="0.42" cy="0.36" r="0.8">
+      <stop offset="0" stop-color="#ffc06a"/>
+      <stop offset="0.55" stop-color="#ea8b36"/>
+      <stop offset="1" stop-color="#cf6a22"/>
+    </radialGradient>
+
+    <!-- == Magnifier ===== -->
+    <linearGradient id="rimGrad" x1="520" y1="310" x2="800" y2="610" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8cc6e2"/>
+      <stop offset="0.28" stop-color="#4b8fb2"/>
+      <stop offset="0.62" stop-color="#295a76"/>
+      <stop offset="0.85" stop-color="#1c4259"/>
+      <stop offset="1" stop-color="#2f6a8a"/>
+    </linearGradient>
+    <linearGradient id="rimEdge" x1="520" y1="310" x2="800" y2="610" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c9e8f7"/>
+      <stop offset="0.4" stop-color="#3c7999"/>
+      <stop offset="1" stop-color="#112c3d"/>
+    </linearGradient>
+    <linearGradient id="handleGrad" x1="0" y1="-36" x2="0" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5b9bbc"/>
+      <stop offset="0.3" stop-color="#3a7595"/>
+      <stop offset="0.72" stop-color="#234f69"/>
+      <stop offset="1" stop-color="#163548"/>
+    </linearGradient>
+    <linearGradient id="brassGrad" x1="0" y1="-40" x2="0" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="0.3" stop-color="#e0ad42"/>
+      <stop offset="0.7" stop-color="#a9741f"/>
+      <stop offset="1" stop-color="#6d4810"/>
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="540" y1="320" x2="770" y2="590" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e8f7ff" stop-opacity="0.62"/>
+      <stop offset="0.45" stop-color="#bbe3f6" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#6fb8de" stop-opacity="0.32"/>
+    </linearGradient>
+
+    <!-- == Clips ===== -->
+    <clipPath id="canClip">
+      <path d="M 250 255 L 250 795 A 190 60 0 0 0 630 795 L 630 255 Z"/>
+    </clipPath>
+    <clipPath id="lidClip">
+      <ellipse cx="440" cy="255" rx="190" ry="60"/>
+    </clipPath>
+    <clipPath id="bodyOnlyClip">
+      <!-- Body without the top ellipse area: keeps body rust off the lid. -->
+      <path d="M 250 255 L 250 795 A 190 60 0 0 0 630 795 L 630 255 A 190 60 0 0 1 250 255 Z"/>
+    </clipPath>
+    <clipPath id="glassClip">
+      <circle cx="656" cy="448" r="148"/>
+    </clipPath>
+  </defs>
+
+  <g transform="translate(-104 -19)">
+    <!-- ========================================================== -->
+    <!-- CAN                                                           -->
+    <!-- ========================================================== -->
+
+    <!-- Bottom lip (sliver of the base ring visible below the body) -->
+    <ellipse cx="440" cy="797" rx="190" ry="60" fill="url(#bottomLip)" stroke="#2f3940" stroke-width="8"/>
+
+    <!-- Body -->
+    <g clip-path="url(#canClip)">
+      <rect x="250" y="255" width="380" height="600" fill="url(#canMetal)"/>
+      <!-- horizontal ribs (curved around the cylinder) -->
+      <g fill="none">
+        <path d="M 250 588 A 190 60 0 0 0 630 588" stroke="#2c3740" stroke-opacity="0.34" stroke-width="15"/>
+        <path d="M 250 603 A 190 60 0 0 0 630 603" stroke="#ffffff" stroke-opacity="0.42" stroke-width="6"/>
+        <path d="M 250 708 A 190 60 0 0 0 630 708" stroke="#2c3740" stroke-opacity="0.34" stroke-width="15"/>
+        <path d="M 250 723 A 190 60 0 0 0 630 723" stroke="#ffffff" stroke-opacity="0.38" stroke-width="6"/>
+      </g>
+      <!-- vertical cylinder shading -->
+      <rect x="250" y="255" width="380" height="600" fill="url(#canShade)"/>
+    </g>
+
+    <!-- Rust creeping over the body (clipped to the body silhouette) -->
+    <g clip-path="url(#bodyOnlyClip)">
+      <!-- top-left rust patch: deep backing -->
+      <g fill="url(#rustDeep)">
+        <path d="M 238 246 C 292 238 352 252 392 284 C 424 310 424 350 396 362 C 372 372 386 402 404 424 C 424 450 398 482 368 470 C 344 460 338 500 314 516 C 292 530 300 574 274 584 C 256 590 248 572 236 566 Z"/>
+        <circle cx="356" cy="336" r="34"/>
+        <circle cx="322" cy="450" r="30"/>
+        <circle cx="286" cy="556" r="30"/>
+      </g>
+      <!-- main orange coat -->
+      <g fill="url(#rustBase)">
+        <path d="M 242 258 C 290 252 342 264 378 290 C 402 308 404 338 382 348 C 360 358 362 388 382 412 C 400 434 384 460 358 450 C 334 440 326 478 304 494 C 282 510 286 548 264 558 C 250 564 244 552 236 548 Z"/>
+        <circle cx="348" cy="330" r="26"/>
+        <circle cx="314" cy="446" r="24"/>
+        <circle cx="276" cy="540" r="24"/>
+      </g>
+      <!-- bright/raised areas -->
+      <g fill="url(#rustBright)">
+        <ellipse cx="298" cy="318" rx="36" ry="27" transform="rotate(-24 298 318)"/>
+        <ellipse cx="286" cy="412" rx="24" ry="34" transform="rotate(12 286 412)"/>
+        <ellipse cx="270" cy="518" rx="16" ry="30" transform="rotate(-8 270 518)"/>
+        <ellipse cx="356" cy="304" rx="18" ry="13" transform="rotate(20 356 304)"/>
+        <ellipse cx="332" cy="398" rx="15" ry="22" transform="rotate(-14 332 398)"/>
+        <ellipse cx="300" cy="474" rx="14" ry="19" transform="rotate(28 300 474)"/>
+      </g>
+      <g fill="url(#rustHot)">
+        <ellipse cx="292" cy="310" rx="17" ry="12" transform="rotate(-24 292 310)"/>
+        <ellipse cx="282" cy="404" rx="10" ry="17" transform="rotate(12 282 404)"/>
+        <ellipse cx="268" cy="506" rx="7" ry="14"/>
+        <ellipse cx="352" cy="300" rx="8" ry="5" transform="rotate(20 352 300)"/>
+        <ellipse cx="328" cy="392" rx="7" ry="10" transform="rotate(-14 328 392)"/>
+      </g>
+      <!-- dark pits / speckles inside the top-left patch -->
+      <g fill="#5b220b">
+        <circle cx="322" cy="352" r="6"/><circle cx="336" cy="364" r="3.5"/>
+        <circle cx="272" cy="360" r="5"/><circle cx="306" cy="374" r="4"/>
+        <circle cx="310" cy="430" r="5"/><circle cx="300" cy="446" r="3"/>
+        <circle cx="266" cy="470" r="4"/><circle cx="330" cy="420" r="3.5"/>
+        <circle cx="284" cy="540" r="4.5"/><circle cx="262" cy="548" r="3"/>
+        <circle cx="368" cy="318" r="4"/><circle cx="360" cy="332" r="2.5"/>
+        <circle cx="342" cy="286" r="4"/><circle cx="322" cy="276" r="3"/>
+      </g>
+      <g fill="#fbbe70">
+        <circle cx="318" cy="330" r="4"/><circle cx="276" cy="402" r="3.5"/>
+        <circle cx="262" cy="514" r="3"/><circle cx="338" cy="382" r="3"/>
+        <circle cx="300" cy="484" r="2.5"/><circle cx="350" cy="306" r="2.5"/>
+      </g>
+      <!-- splatter around the top-left patch -->
+      <g fill="#a8491a">
+        <circle cx="404" cy="306" r="8"/><circle cx="418" cy="330" r="4.5"/>
+        <circle cx="394" cy="398" r="6"/><circle cx="410" cy="448" r="7"/>
+        <circle cx="392" cy="466" r="4"/><circle cx="348" cy="492" r="8"/>
+        <circle cx="336" cy="532" r="5"/><circle cx="322" cy="558" r="7"/>
+        <circle cx="300" cy="596" r="4.5"/><circle cx="264" cy="604" r="6"/>
+        <circle cx="284" cy="632" r="4"/>
+      </g>
+      <g fill="#c8671f">
+        <circle cx="401" cy="303" r="4"/><circle cx="414" cy="332" r="2.5"/>
+        <circle cx="391" cy="396" r="3"/><circle cx="407" cy="446" r="3.5"/>
+        <circle cx="345" cy="489" r="4"/><circle cx="319" cy="555" r="3.5"/>
+        <circle cx="261" cy="601" r="3"/>
+      </g>
+
+      <!-- drips running down from the top-left patch -->
+      <g fill="#a8491a">
+        <path d="M 296 520 C 300 562 294 600 304 634 C 308 650 324 648 322 632 C 316 598 318 556 314 520 Z"/>
+        <path d="M 346 448 C 350 480 346 508 354 528 C 358 540 370 538 368 526 C 364 500 366 472 362 448 Z"/>
+        <circle cx="313" cy="656" r="9"/>
+        <circle cx="361" cy="548" r="7"/>
+        <circle cx="270" cy="588" r="10"/>
+      </g>
+      <g fill="#dd7c2b">
+        <path d="M 301 536 C 303 566 299 598 306 624 C 308 632 315 631 314 624 C 311 596 312 564 309 536 Z"/>
+        <circle cx="311" cy="654" r="4"/>
+        <circle cx="360" cy="546" r="3"/>
+      </g>
+
+      <!-- right side rust (upper right, mostly behind the lens) -->
+      <g fill="url(#rustDeep)">
+        <path d="M 640 292 C 612 268 566 266 548 292 C 534 312 556 334 576 342 C 598 352 590 380 604 396 C 620 414 644 404 644 380 Z"/>
+      </g>
+      <g fill="url(#rustBase)">
+        <path d="M 640 302 C 616 282 576 280 562 298 C 552 314 570 328 588 336 C 608 346 604 370 614 382 C 626 394 640 388 642 370 Z"/>
+      </g>
+      <g fill="url(#rustBright)">
+        <ellipse cx="600" cy="310" rx="22" ry="14" transform="rotate(14 600 310)"/>
+        <ellipse cx="622" cy="356" rx="12" ry="18" transform="rotate(-12 622 356)"/>
+      </g>
+      <g fill="#5b220b">
+        <circle cx="588" cy="326" r="4"/><circle cx="608" cy="306" r="3"/>
+        <circle cx="618" cy="344" r="3"/><circle cx="606" cy="366" r="2.5"/>
+      </g>
+
+      <!-- lower right rust, under the lens handle -->
+      <g fill="url(#rustDeep)">
+        <path d="M 644 742 C 612 742 590 760 576 782 C 566 800 592 818 612 812 C 628 808 640 824 644 840 Z"/>
+      </g>
+      <g fill="url(#rustBase)">
+        <path d="M 640 754 C 614 754 596 768 586 786 C 580 798 596 808 612 804 C 626 800 636 812 642 824 Z"/>
+      </g>
+      <g fill="url(#rustBright)">
+        <ellipse cx="614" cy="782" rx="17" ry="12" transform="rotate(-28 614 782)"/>
+        <ellipse cx="632" cy="806" rx="9" ry="12" transform="rotate(20 632 806)"/>
+      </g>
+      <g fill="#5b220b">
+        <circle cx="606" cy="794" r="3.5"/><circle cx="624" cy="774" r="3"/>
+      </g>
+
+      <!-- bottom band of rust -->
+      <g fill="url(#rustDeep)">
+        <path d="M 236 846 C 256 812 296 806 330 822 C 364 838 398 812 430 818 C 470 824 500 800 536 796 C 572 792 604 816 640 806 L 644 880 L 236 880 Z"/>
+        <circle cx="360" cy="800" r="26"/><circle cx="470" cy="792" r="22"/>
+      </g>
+      <g fill="url(#rustBase)">
+        <path d="M 240 856 C 262 828 296 824 326 836 C 360 850 396 830 430 834 C 470 840 502 818 536 814 C 566 812 594 830 620 828 L 624 884 L 240 884 Z"/>
+        <circle cx="360" cy="808" r="20"/><circle cx="470" cy="800" r="16"/>
+      </g>
+      <g fill="url(#rustBright)">
+        <ellipse cx="318" cy="840" rx="30" ry="16" transform="rotate(8 318 840)"/>
+        <ellipse cx="430" cy="832" rx="24" ry="12" transform="rotate(-4 430 832)"/>
+        <ellipse cx="528" cy="820" rx="28" ry="13" transform="rotate(-12 528 820)"/>
+        <ellipse cx="596" cy="832" rx="20" ry="11" transform="rotate(10 596 832)"/>
+        <ellipse cx="256" cy="850" rx="16" ry="10"/>
+      </g>
+      <g fill="url(#rustHot)">
+        <ellipse cx="314" cy="836" rx="14" ry="7" transform="rotate(8 314 836)"/>
+        <ellipse cx="426" cy="829" rx="11" ry="6"/>
+        <ellipse cx="524" cy="817" rx="13" ry="6" transform="rotate(-12 524 817)"/>
+        <ellipse cx="592" cy="830" rx="9" ry="5" transform="rotate(10 592 830)"/>
+      </g>
+      <g fill="#5b220b">
+        <circle cx="280" cy="836" r="4"/><circle cx="300" cy="854" r="3"/>
+        <circle cx="344" cy="846" r="4.5"/><circle cx="366" cy="834" r="3"/>
+        <circle cx="404" cy="842" r="3.5"/><circle cx="452" cy="826" r="4"/>
+        <circle cx="478" cy="838" r="3"/><circle cx="508" cy="822" r="3.5"/>
+        <circle cx="550" cy="828" r="4"/><circle cx="578" cy="842" r="3"/>
+        <circle cx="614" cy="826" r="3"/>
+      </g>
+      <g fill="#fbbe70">
+        <circle cx="306" cy="828" r="3.5"/><circle cx="330" cy="846" r="2.5"/>
+        <circle cx="420" cy="824" r="3"/><circle cx="440" cy="836" r="2.5"/>
+        <circle cx="518" cy="812" r="3"/><circle cx="536" cy="826" r="2.5"/>
+        <circle cx="588" cy="826" r="2.5"/>
+      </g>
+      <g fill="#a8491a">
+        <circle cx="404" cy="806" r="6"/><circle cx="392" cy="792" r="4"/>
+        <circle cx="500" cy="792" r="5"/><circle cx="558" cy="800" r="5"/>
+        <circle cx="244" cy="822" r="6"/><circle cx="270" cy="808" r="4"/>
+      </g>
+    </g>
+
+    <!-- Top lid -->
+    <ellipse cx="440" cy="255" rx="190" ry="60" fill="url(#lidGrad)" stroke="#3b454c" stroke-width="8"/>
+    <ellipse cx="440" cy="260" rx="161" ry="45" fill="url(#lidInner)" stroke="#5c676f" stroke-width="5"/>
+    <ellipse cx="440" cy="262" rx="138" ry="36" fill="none" stroke="#d3dade" stroke-opacity="0.55" stroke-width="3"/>
+    <!-- inner rim highlight -->
+    <path d="M 292 280 A 161 45 0 0 1 470 217" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Pull tab -->
+    <g transform="rotate(-7 440 262)">
+      <rect x="360" y="242" width="158" height="38" rx="19" fill="#cdd5da" stroke="#414b52" stroke-width="6"/>
+      <rect x="366" y="247" width="120" height="9" rx="4.5" fill="#ffffff" opacity="0.55"/>
+      <!-- finger hole -->
+      <ellipse cx="392" cy="261" rx="21" ry="10.5" fill="#6f7b83" stroke="#414b52" stroke-width="5"/>
+      <ellipse cx="392" cy="263" rx="15" ry="6" fill="#8e9aa2"/>
+      <!-- rivet -->
+      <circle cx="486" cy="261" r="11" fill="#5b666e" stroke="#333c42" stroke-width="4"/>
+      <circle cx="483" cy="258" r="3.5" fill="#c7d0d6"/>
+    </g>
+
+    <!-- Rust on the top rim / lid (on top of the lid paint) -->
+    <g clip-path="url(#lidClip)">
+      <g fill="url(#rustDeep)">
+        <path d="M 236 224 C 262 206 304 202 336 214 C 356 222 360 242 340 248 C 318 254 300 242 282 256 C 264 270 246 266 232 272 Z"/>
+        <path d="M 392 200 C 418 196 452 198 474 210 C 486 218 478 232 460 230 C 440 228 420 234 402 228 C 390 222 382 208 392 200 Z"/>
+        <path d="M 598 262 C 616 252 634 262 640 284 L 640 300 C 620 294 604 286 592 280 C 584 274 588 268 598 262 Z"/>
+      </g>
+      <g fill="url(#rustBase)">
+        <path d="M 240 228 C 264 214 300 210 328 220 C 344 226 344 238 328 242 C 310 246 296 236 280 248 C 266 258 252 256 240 262 Z"/>
+        <path d="M 398 206 C 420 202 448 204 466 214 C 474 220 468 226 454 226 C 436 224 420 228 406 224 C 398 220 392 210 398 206 Z"/>
+        <path d="M 604 266 C 616 260 628 268 634 286 C 626 284 612 278 602 276 C 596 274 598 270 604 266 Z"/>
+      </g>
+      <g fill="url(#rustBright)">
+        <ellipse cx="286" cy="228" rx="26" ry="11" transform="rotate(-10 286 228)"/>
+        <ellipse cx="324" cy="228" rx="10" ry="7"/>
+        <ellipse cx="432" cy="213" rx="22" ry="7" transform="rotate(4 432 213)"/>
+        <ellipse cx="618" cy="272" rx="9" ry="6" transform="rotate(28 618 272)"/>
+      </g>
+      <g fill="url(#rustHot)">
+        <ellipse cx="282" cy="224" rx="12" ry="5" transform="rotate(-10 282 224)"/>
+        <ellipse cx="428" cy="211" rx="10" ry="3.5"/>
+      </g>
+      <g fill="#5b220b">
+        <circle cx="300" cy="234" r="3"/><circle cx="266" cy="232" r="2.5"/>
+        <circle cx="318" cy="220" r="2.5"/><circle cx="446" cy="216" r="2.5"/>
+        <circle cx="408" cy="218" r="2"/><circle cx="614" cy="276" r="2"/>
+      </g>
+      <g fill="#a8491a">
+        <circle cx="356" cy="234" r="5"/><circle cx="372" cy="222" r="3.5"/>
+        <circle cx="486" cy="216" r="4.5"/><circle cx="510" cy="208" r="4"/>
+      </g>
+    </g>
+
+    <!-- Rust blobs spilling over the top-front rim edge onto the shoulder -->
+    <g>
+      <path d="M 262 262 C 276 256 300 258 312 270 C 322 280 306 292 290 288 C 276 284 258 278 262 262 Z" fill="#b9541b"/>
+      <path d="M 352 288 C 364 282 382 286 388 298 C 392 310 376 316 364 310 C 354 304 344 296 352 288 Z" fill="#a8491a"/>
+      <ellipse cx="288" cy="272" rx="14" ry="7" transform="rotate(8 288 272)" fill="#e08232"/>
+      <ellipse cx="368" cy="298" rx="9" ry="5" transform="rotate(12 368 298)" fill="#e08232"/>
+      <circle cx="332" cy="284" r="4" fill="#7a3411"/>
+      <circle cx="396" cy="312" r="4" fill="#a8491a"/>
+      <circle cx="278" cy="296" r="3.5" fill="#8d3a13"/>
+    </g>
+
+    <!-- Bottom front lip highlight + rust wrapping over bottom edge -->
+    <path d="M 282 822 A 182 54 0 0 0 520 838" fill="none" stroke="#e6ecef" stroke-opacity="0.38" stroke-width="5" stroke-linecap="round"/>
+    <g>
+      <path d="M 268 834 C 290 846 320 846 344 838 C 356 834 360 846 346 854 C 320 866 282 862 260 850 C 252 844 258 830 268 834 Z" fill="#c8671f"/>
+      <path d="M 404 852 C 428 858 462 856 486 846 C 500 840 508 850 496 860 C 468 874 426 874 398 864 C 388 860 392 850 404 852 Z" fill="#b9541b"/>
+      <ellipse cx="304" cy="848" rx="20" ry="7" transform="rotate(10 304 848)" fill="#ee9741"/>
+      <ellipse cx="448" cy="860" rx="18" ry="6" transform="rotate(-6 448 860)" fill="#dd7c2b"/>
+      <circle cx="350" cy="850" r="4" fill="#6b2a0e"/>
+      <circle cx="500" cy="852" r="4" fill="#6b2a0e"/>
+    </g>
+
+    <!-- ========================================================== -->
+    <!-- MAGNIFYING GLASS (in front of the can)                        -->
+    <!-- ========================================================== -->
+
+    <!-- Handle + brass collar, built along +X from the lens centre then rotated 42 degrees -->
+    <g transform="translate(656 448) rotate(42)">
+      <!-- handle -->
+      <rect x="140" y="-32" width="290" height="64" rx="32" fill="url(#handleGrad)" stroke="#102b3c" stroke-width="5"/>
+      <!-- handle top highlight -->
+      <rect x="182" y="-22" width="205" height="11" rx="5.5" fill="#bfe2f5" opacity="0.42"/>
+      <rect x="182" y="10" width="185" height="7" rx="3.5" fill="#0f2b3c" opacity="0.35"/>
+      <!-- brass collar -->
+      <rect x="140" y="-39" width="48" height="78" rx="13" fill="url(#brassGrad)" stroke="#5e3d0c" stroke-width="4"/>
+      <rect x="149" y="-30" width="12" height="60" rx="6" fill="#fff1c2" opacity="0.55"/>
+    </g>
+
+    <!-- Lens rim -->
+    <circle cx="656" cy="448" r="182" fill="url(#rimEdge)"/>
+    <circle cx="656" cy="448" r="176" fill="url(#rimGrad)"/>
+    <!-- rim highlight arc (upper-left) -->
+    <path d="M 512 368 A 166 166 0 0 1 624 286" fill="none" stroke="#d3eefb" stroke-opacity="0.72" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 528 548 A 168 168 0 0 1 496 462" fill="none" stroke="#0e2b3d" stroke-opacity="0.38" stroke-width="9" stroke-linecap="round"/>
+
+    <!-- Glass -->
+    <circle cx="656" cy="448" r="148" fill="url(#glassGrad)"/>
+    <g clip-path="url(#glassClip)">
+      <!-- faint inner bevel shadow -->
+      <circle cx="656" cy="448" r="143" fill="none" stroke="#0d2f45" stroke-opacity="0.30" stroke-width="12"/>
+      <!-- magnified rust specks seen through the glass -->
+      <g fill="#c8671f" opacity="0.55">
+        <circle cx="590" cy="360" r="26"/>
+        <circle cx="552" cy="416" r="15"/>
+        <circle cx="602" cy="520" r="19"/>
+        <circle cx="556" cy="492" r="9"/>
+      </g>
+      <g fill="#f0a04c" opacity="0.55">
+        <circle cx="584" cy="352" r="12"/>
+        <circle cx="600" cy="512" r="8"/>
+      </g>
+      <!-- glare: bright crescent upper-left -->
+      <path d="M 556 400 A 116 116 0 0 1 648 333" fill="none" stroke="#ffffff" stroke-opacity="0.88" stroke-width="17" stroke-linecap="round"/>
+      <circle cx="676" cy="326" r="8.5" fill="#ffffff" opacity="0.88"/>
+      <!-- subtle lower-right bounce light -->
+      <path d="M 770 492 A 124 124 0 0 1 716 554" fill="none" stroke="#ffffff" stroke-opacity="0.42" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 742 566 A 128 128 0 0 1 706 588" fill="none" stroke="#e6f6ff" stroke-opacity="0.32" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <circle cx="656" cy="448" r="148" fill="none" stroke="#123346" stroke-width="9"/>
+    <circle cx="656" cy="448" r="152.5" fill="none" stroke="#9ed3ef" stroke-opacity="0.35" stroke-width="2.5"/>
+  </g>
+</svg>
